@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mot Bizarre du Jour — Flipper à Vocabulaire</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Un mot bizarre chaque jour, avec sa définition, servi dans un flipper ouvert : bumpers, rampes, billes acier et afficheurs. Musique et mode clair/sombre.">
+    <meta name="author" content="Pascal Delfosse">
+
+    <link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+
+    <!-- Favicons -->
+    <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+    <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png" sizes="32x32">
+
+    <!-- CSS distant (bonus visuel — JAMAIS une dépendance de lisibilité) -->
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+
+    <!-- JS distant -->
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/couleurs.js" defer></script>
+
+    <!-- =========================================================
+         STYLE PROPRE AU SITE — chargé APRÈS le CSS distant.
+         Les couleurs critiques de lisibilité sont verrouillées
+         avec !important + forte spécificité : aucune feuille
+         externe ne peut créer de texte invisible (blanc/blanc).
+         ========================================================= -->
+    <style>
+    /* ---------- Variables de thème ---------- */
+    :root{
+        --rouge:#ff3232;        /* rouge ampoule */
+        --rouge-fort:#e10600;
+        --bleu:#22c0ff;         /* bleu arcade */
+        --bleu-fort:#0a6cff;
+        --jaune:#ffd400;
+        --vert:#39d353;
+        --violet:#b15cff;
+        --orange:#ff8a1f;
+        --chrome1:#fdfdfd;
+        --chrome2:#cfd4da;
+        --chrome3:#8b929b;
+        --chrome4:#5b626b;
+        --ambre:#ffb000;        /* afficheur DMD */
+    }
+    /* THÈME SOMBRE — « noir caisse », capot ouvert sous spots */
+    html[data-theme="dark"]{
+        --bg0:#070709;
+        --bg1:#0d0e12;
+        --bg2:#15171d;
+        --panel:#15151b;
+        --panel-bord:#2a2d36;
+        --texte:#f4f5f7;        /* texte clair sur fond sombre  → contraste élevé */
+        --texte-doux:#c4c8d0;
+        --carte-bg:#0a0b0f;
+        --halo:rgba(0,0,0,.65);
+        --h2:#22c0ff;           /* titre section : bleu vif lisible sur panneau sombre (8.7:1) */
+    }
+    /* THÈME CLAIR — capot ouvert en pleine lumière, chrome poli */
+    html[data-theme="light"]{
+        --bg0:#dfe3ea;
+        --bg1:#eef1f6;
+        --bg2:#ffffff;
+        --panel:#ffffff;
+        --panel-bord:#b9c0cc;
+        --texte:#10131a;        /* texte sombre sur fond clair → contraste élevé */
+        --texte-doux:#39404d;
+        --carte-bg:#0a0b0f;     /* l'afficheur reste un DMD noir, lisible partout */
+        --halo:rgba(60,70,90,.28);
+        --h2:#0a52c0;           /* titre section : bleu foncé lisible sur panneau blanc (7:1) */
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    /* Couleur ET fond verrouillés !important : couleurs.js (fondu pastel)
+       repeint body en inline toutes les 2 s — l'important author bat le style
+       inline normal, donc l'ambiance « noir caisse » et le contraste tiennent. */
+    body{
+        font-family:"Segoe UI",system-ui,Arial,sans-serif;
+        color:var(--texte) !important;
+        background:
+            radial-gradient(1200px 600px at 80% -10%, rgba(34,192,255,.12), transparent 60%),
+            radial-gradient(1000px 500px at 0% 110%, rgba(255,50,50,.12), transparent 60%),
+            linear-gradient(160deg,var(--bg0),var(--bg1) 55%,var(--bg2)) !important;
+        min-height:100%;
+        overflow-x:hidden;
+        position:relative;
+        transition:background .5s ease,color .5s ease;
+    }
+
+    /* ---------- Fond : carte électronique (circuit imprimé) ---------- */
+    .circuit{
+        position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+        background-image:
+            linear-gradient(transparent 95%, rgba(57,211,83,.18) 95%),
+            linear-gradient(90deg, transparent 95%, rgba(57,211,83,.14) 95%);
+        background-size:46px 46px,46px 46px;
+        mask-image:radial-gradient(circle at 50% 40%, #000 30%, transparent 85%);
+    }
+    .circuit::after{
+        content:"";position:absolute;inset:0;
+        background:
+            radial-gradient(6px 6px at 12% 30%, var(--vert), transparent 60%),
+            radial-gradient(6px 6px at 88% 20%, var(--bleu), transparent 60%),
+            radial-gradient(6px 6px at 70% 75%, var(--jaune), transparent 60%),
+            radial-gradient(6px 6px at 25% 80%, var(--rouge), transparent 60%);
+        opacity:.5;
+        animation:pad 4s ease-in-out infinite alternate;
+    }
+    @keyframes pad{from{opacity:.25}to{opacity:.7}}
+
+    /* Câbles multicolores animés (SVG plein écran) */
+    .cables{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+    .cables path{fill:none;stroke-width:3;stroke-linecap:round;
+        stroke-dasharray:14 16;animation:flux 3.5s linear infinite}
+    @keyframes flux{to{stroke-dashoffset:-120}}
+
+    /* ---------- Barre de contrôle haute ---------- */
+    .topbar{
+        position:relative;z-index:6;
+        display:flex;align-items:center;justify-content:space-between;
+        gap:12px;flex-wrap:wrap;
+        padding:14px 18px;
+        background:linear-gradient(180deg,var(--chrome1),var(--chrome2) 45%,var(--chrome3));
+        border-bottom:4px solid var(--chrome4);
+        box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.7);
+    }
+    .marque{display:flex;align-items:center;gap:12px;min-width:0}
+    .logo-bille{
+        width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+        background:radial-gradient(circle at 32% 28%,#fff,#c8cdd4 30%,#6c7178 70%,#33363b);
+        box-shadow:0 2px 5px rgba(0,0,0,.5),inset -3px -4px 6px rgba(0,0,0,.45);
+        animation:spin 6s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .marque h1{
+        /* texte sombre verrouillé sur chrome clair → ratio ~13:1 */
+        color:#0c1020 !important;
+        font-size:clamp(15px,2.4vw,22px);font-weight:800;letter-spacing:.5px;
+        text-shadow:0 1px 0 rgba(255,255,255,.6);white-space:nowrap;
+    }
+    .marque .sous{color:#3a2400 !important;font-weight:700}
+
+    /* ---------- Menu principal injecté par menu.js (verrouillé/lisible) ----------
+       menu.js fait header.innerHTML = menu + ... : on lui réserve un <header>
+       vide DÉDIÉ pour qu'il ne détruise plus les boutons de la barre de contrôle.
+       Puces chrome claires, texte bleu nuit → ratio ~9:1, quel que soit le CSS distant. */
+    .site-nav{position:relative;z-index:6}
+    .site-nav .menu{background:linear-gradient(180deg,#0d0f15,#070709);
+        border-bottom:3px solid var(--chrome4);padding:9px 10px;
+        box-shadow:0 4px 12px rgba(0,0,0,.5)}
+    .site-nav .menu ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;
+        justify-content:center;align-items:center;margin:0;padding:0}
+    .site-nav .menu li{margin:0;padding:0}
+    .site-nav .menu a,
+    .site-nav .menu a:link,
+    .site-nav .menu a:visited{
+        display:inline-block;text-decoration:none;font-weight:700;font-size:14px;
+        color:#0b1430 !important;
+        background:linear-gradient(180deg,#ffffff,#dfe4ea) #eef1f5 !important;
+        border:1px solid #aeb6c2 !important;border-radius:999px;
+        padding:6px 13px !important;
+        box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8)}
+    .site-nav .menu a.active{
+        background:linear-gradient(180deg,#fff6c8,#ffd400) #ffd400 !important;color:#1a1500 !important}
+    .site-nav .menu a:hover,
+    .site-nav .menu a:focus{
+        background:linear-gradient(180deg,#cdeeff,#22c0ff) #7fd4ff !important;color:#04243a !important}
+    .site-nav .menu a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+    .controles{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+    /* ---------- Boutons « arcade » (capuchons brillants) ---------- */
+    .btn{
+        position:relative;cursor:pointer;border:none;
+        font:inherit;font-weight:800;letter-spacing:.3px;
+        padding:11px 16px;border-radius:14px;
+        display:inline-flex;align-items:center;gap:9px;
+        box-shadow:0 6px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.35),
+                   inset 0 2px 4px rgba(255,255,255,.55);
+        transition:transform .08s ease,box-shadow .08s ease,filter .2s ease;
+        user-select:none;
+    }
+    .btn:active{transform:translateY(4px);
+        box-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 8px rgba(0,0,0,.4),
+                   inset 0 2px 4px rgba(255,255,255,.5)}
+    .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    /* Capuchons : texte FONCÉ verrouillé sur fond vif → contraste garanti */
+    /* Couleur de fond SOLIDE sous le dégradé + !important : si un moteur n'affiche
+       pas le radial-gradient (ou si un CSS distant tente d'écraser), le capuchon
+       reste de sa couleur pleine — jamais le vert du circuit derrière ne transparaît. */
+    .btn-jaune{background:radial-gradient(circle at 30% 25%,#fff09a,var(--jaune) 55%,#c9a700) #e8b800 !important;
+               color:#1a1500 !important}
+    .btn-bleu {background:radial-gradient(circle at 30% 25%,#bfeeff,var(--bleu) 55%,#1ba0e6) #22a8e8 !important;
+               color:#04243a !important}            /* navy sur bleu, pire stop = 5.47:1 */
+    .btn-rouge{background:radial-gradient(circle at 30% 25%,#ffb3b3,#cf0a0a 44%,#8f0606) #cf0a0a !important;
+               color:#fff !important;text-shadow:0 1px 2px rgba(0,0,0,.55)} /* blanc sur rouge foncé = 5.67:1 */
+    .btn .pic{font-size:1.15em;line-height:1}
+
+    /* petit bouton « piste suivante » */
+    .btn-mini{padding:11px 12px;border-radius:12px}
+
+    /* ---------- Plateau de flipper (playfield) en diagonale ---------- */
+    .scene{
+        position:relative;z-index:2;
+        max-width:1100px;margin:26px auto 60px;padding:0 16px;
+        perspective:1400px;
+    }
+    .playfield{
+        position:relative;
+        border-radius:22px;padding:26px 22px 30px;
+        background:
+            radial-gradient(900px 380px at 50% -20%, rgba(34,192,255,.20), transparent 60%),
+            linear-gradient(180deg,#101218,#0a0b10 60%,#070709);
+        border:3px solid var(--chrome3);
+        box-shadow:
+            0 40px 80px rgba(0,0,0,.6),
+            inset 0 0 0 6px rgba(0,0,0,.4),
+            inset 0 0 120px rgba(0,0,0,.6);
+        transform:rotateX(16deg) rotateZ(-2.2deg);
+        transform-origin:top center;
+        transition:transform .5s ease;
+    }
+    .playfield::before{ /* liseré chrome poli */
+        content:"";position:absolute;inset:-3px;border-radius:22px;z-index:-1;
+        background:linear-gradient(120deg,var(--chrome1),var(--chrome3) 40%,#2b2e34 70%,var(--chrome2));
+    }
+    .scene:hover .playfield{transform:rotateX(11deg) rotateZ(-1.2deg)}
+
+    /* guirlande d'ampoules en haut du plateau */
+    .ampoules{display:flex;justify-content:center;gap:14px;margin-bottom:14px}
+    .ampoule{width:15px;height:15px;border-radius:50%;background:#3a3a3a;
+        box-shadow:inset 0 0 4px #000;animation:blink 1.2s steps(1) infinite}
+    .ampoule:nth-child(1){background:var(--rouge);box-shadow:0 0 14px var(--rouge);animation-delay:0s}
+    .ampoule:nth-child(2){background:var(--jaune);box-shadow:0 0 14px var(--jaune);animation-delay:.15s}
+    .ampoule:nth-child(3){background:var(--bleu);box-shadow:0 0 14px var(--bleu);animation-delay:.30s}
+    .ampoule:nth-child(4){background:var(--vert);box-shadow:0 0 14px var(--vert);animation-delay:.45s}
+    .ampoule:nth-child(5){background:var(--violet);box-shadow:0 0 14px var(--violet);animation-delay:.60s}
+    .ampoule:nth-child(6){background:var(--orange);box-shadow:0 0 14px var(--orange);animation-delay:.75s}
+    .ampoule:nth-child(7){background:var(--bleu);box-shadow:0 0 14px var(--bleu);animation-delay:.90s}
+    .ampoule:nth-child(8){background:var(--rouge);box-shadow:0 0 14px var(--rouge);animation-delay:1.05s}
+    @keyframes blink{0%,49%{filter:brightness(1.4)}50%,100%{filter:brightness(.35)}}
+
+    /* bandeau date + score */
+    .bandeau{display:flex;justify-content:space-between;align-items:center;
+        gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .date-chip{
+        background:linear-gradient(180deg,#1c1f27,#0e1015);
+        border:1px solid var(--panel-bord);border-radius:999px;
+        padding:7px 16px;font-weight:700;letter-spacing:.4px;
+        color:#ffe08a !important;          /* ambre clair sur fond très sombre → contraste élevé */
+        text-shadow:0 0 10px rgba(255,200,80,.35);
+    }
+    .score{
+        font-family:"Consolas",monospace;font-weight:800;letter-spacing:2px;
+        background:#0a0b0f;border:1px solid #2a2d36;border-radius:8px;
+        padding:7px 14px;color:#ff5151 !important;  /* rouge LED sur noir */
+        text-shadow:0 0 8px rgba(255,40,40,.7)}
+
+    /* ---------- AFFICHEUR DMD (le mot du jour) ---------- */
+    .dmd-cadre{
+        position:relative;border-radius:16px;padding:10px;
+        background:linear-gradient(180deg,var(--chrome2),var(--chrome4));
+        box-shadow:inset 0 2px 4px rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.5);
+    }
+    .dmd{
+        position:relative;overflow:hidden;border-radius:10px;
+        background:var(--carte-bg);
+        padding:26px 22px;
+        box-shadow:inset 0 0 60px rgba(0,0,0,.9),inset 0 0 0 2px #000;
+    }
+    .dmd::after{ /* trame de points du dot-matrix + reflet verre */
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background-image:radial-gradient(rgba(0,0,0,.55) 1px,transparent 1.3px);
+        background-size:4px 4px;
+        mix-blend-mode:multiply;opacity:.55;
+    }
+    .dmd .verre{position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 35%);}
+    .etiquette{
+        font-family:"Consolas",monospace;font-size:13px;letter-spacing:4px;
+        color:#7fe0ff !important;text-transform:uppercase;margin-bottom:8px;
+        text-shadow:0 0 8px rgba(60,180,255,.6)}
+    .mot{
+        font-family:"Consolas","Segoe UI",monospace;
+        font-size:clamp(34px,7vw,76px);font-weight:800;line-height:1.02;
+        color:var(--ambre) !important;          /* ambre sur noir → ratio ~10:1 */
+        text-shadow:0 0 12px rgba(255,176,0,.85),0 0 34px rgba(255,120,0,.45);
+        letter-spacing:1px;word-break:break-word;
+        animation:scan 5s linear infinite;
+    }
+    @keyframes scan{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+    .mot.flash{animation:motflash .6s ease}
+    @keyframes motflash{0%{filter:brightness(2.4);transform:translateX(-4px)}
+        30%{transform:translateX(3px)}100%{filter:brightness(1);transform:none}}
+    .nature{display:inline-block;margin-top:10px;
+        font-family:"Consolas",monospace;font-size:14px;font-weight:700;
+        color:#0a0b0f !important;background:var(--ambre);
+        padding:3px 10px;border-radius:6px;letter-spacing:1px}
+
+    /* ---------- Panneau définition ---------- */
+    .defs{margin-top:20px;display:grid;grid-template-columns:1.6fr .9fr;gap:18px}
+    @media(max-width:760px){.defs{grid-template-columns:1fr}}
+    .carte{
+        background:var(--panel);border:1px solid var(--panel-bord);border-radius:16px;
+        padding:18px 20px;box-shadow:0 10px 26px rgba(0,0,0,.35);
+        transition:background .5s ease,border-color .5s ease}
+    .carte h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;
+        color:var(--h2) !important;margin-bottom:10px}
+    .definition{font-size:clamp(16px,2.2vw,20px);line-height:1.55;
+        color:var(--texte) !important}     /* suit le thème : clair/sombre, toujours contrasté */
+    .exemple{margin-top:14px;font-style:italic;color:var(--texte-doux) !important;
+        border-left:3px solid var(--jaune);padding-left:12px}
+
+    /* mini-flipper latéral (bumpers + bille + flippers) */
+    .mecanique{position:relative;min-height:230px;border-radius:16px;overflow:hidden;
+        background:radial-gradient(120% 90% at 50% 0%,#15171f,#0a0b10);
+        border:1px solid var(--panel-bord)}
+    .bumper{position:absolute;width:64px;height:64px;border-radius:50%;
+        display:grid;place-items:center;font-weight:900;color:#fff !important;
+        text-shadow:0 1px 2px rgba(0,0,0,.7);
+        box-shadow:inset 0 -6px 10px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.5);
+        animation:bump 1.6s ease-in-out infinite}
+    .bumper span{font-size:11px;letter-spacing:1px}
+    .b1{top:22px;left:26px;background:radial-gradient(circle at 35% 30%,#ffd2d2,var(--rouge) 55%,#a90808);animation-delay:0s}
+    .b2{top:40px;right:30px;background:radial-gradient(circle at 35% 30%,#cdeeff,var(--bleu) 55%,#0a72c2);
+        color:#04243a !important;animation-delay:.4s}  /* navy sur bleu = 7.6:1 (le blanc échouait) */
+    .b3{bottom:64px;left:50%;transform:translateX(-50%);
+        background:radial-gradient(circle at 35% 30%,#fff3a8,var(--jaune) 55%,#c8a400);color:#1a1500 !important;animation-delay:.8s}
+    @keyframes bump{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+    .b3{animation-name:bump3}
+    @keyframes bump3{0%,100%{transform:translateX(-50%) scale(1)}12%{transform:translateX(-50%) scale(1.12)}24%{transform:translateX(-50%) scale(1)}}
+
+    .bille{position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;
+        background:radial-gradient(circle at 32% 28%,#fff,#c8cdd4 30%,#6c7178 70%,#2f3236);
+        box-shadow:0 2px 4px rgba(0,0,0,.6),inset -3px -4px 5px rgba(0,0,0,.5);
+        offset-path:path("M 20 10 C 120 40, 30 110, 150 120 S 60 200, 140 210");
+        animation:roule 4.2s cubic-bezier(.6,.05,.4,.95) infinite}
+    @keyframes roule{0%{offset-distance:0%}55%{offset-distance:100%}
+        56%{offset-distance:100%;opacity:0}57%{offset-distance:0%;opacity:0}
+        60%{opacity:1}100%{offset-distance:0%}}
+
+    .flippers{position:absolute;bottom:14px;left:0;right:0;height:50px}
+    .flip{position:absolute;bottom:0;width:78px;height:18px;border-radius:9px;
+        background:linear-gradient(180deg,#ff5a5a,#c10b0b);
+        box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.4)}
+    .flip.g{left:24%;transform-origin:left center;animation:flg 4.2s ease-in-out infinite}
+    .flip.d{right:24%;transform-origin:right center;animation:fld 4.2s ease-in-out infinite}
+    @keyframes flg{0%,48%{transform:rotate(18deg)}52%,58%{transform:rotate(-22deg)}66%,100%{transform:rotate(18deg)}}
+    @keyframes fld{0%,48%{transform:rotate(-18deg)}52%,58%{transform:rotate(22deg)}66%,100%{transform:rotate(-18deg)}}
+
+    /* ---------- Lanceur / plunger ---------- */
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+    /* ---------- Pied ---------- */
+    footer{position:relative;z-index:2;text-align:center;padding:26px 16px 40px;
+        color:var(--texte-doux) !important;font-size:14px}
+    footer b{color:var(--texte) !important}
+
+    /* ---------- MENU SOCIAL (verrouillé contre le CSS distant) ----------
+       Cas réel signalé : un style.css distant force color:#fff sur ces liens.
+       On gagne par : <style> chargé APRÈS + forte spécificité + !important.
+       Fond chrome clair + texte bleu nuit foncé → ratio ~9:1. */
+    nav.social-menu{position:relative;z-index:6;
+        background:linear-gradient(180deg,var(--chrome2),var(--chrome3));
+        border-top:2px solid rgba(255,255,255,.5);
+        border-bottom:3px solid var(--chrome4);padding:8px 10px}
+    nav.social-menu ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;
+        justify-content:center;align-items:center;margin:0;padding:0}
+    nav.social-menu ul li{margin:0;padding:0}
+    nav.social-menu ul li a,
+    nav.social-menu ul li a:link,
+    nav.social-menu ul li a:visited{
+        display:inline-block;text-decoration:none;font-weight:800;letter-spacing:.4px;
+        color:#0b1430 !important;            /* VERROUILLÉ — défait tout color:#fff distant */
+        background:linear-gradient(180deg,#ffffff,#dfe4ea) #eef1f5 !important;
+        border:1px solid #aeb6c2 !important;border-radius:999px;
+        padding:7px 15px !important;
+        box-shadow:0 2px 4px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.8);
+        transition:transform .1s ease,filter .15s ease}
+    nav.social-menu ul li a:hover,
+    nav.social-menu ul li a:focus{
+        color:#04243a !important;
+        background:linear-gradient(180deg,#fff6c8,#ffd400) #ffd400 !important; /* survol jaune arcade, texte foncé → contraste fort */
+        transform:translateY(-2px)}
+    nav.social-menu ul li a:focus-visible{outline:3px solid var(--bleu-fort);outline-offset:2px}
+
+    /* ---------- Accessibilité : mouvement réduit ---------- */
+    @media(prefers-reduced-motion:reduce){
+        *{animation:none !important;transition:none !important}
+        .playfield{transform:rotateX(8deg)}
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- décor de fond -->
+    <div class="circuit" aria-hidden="true"></div>
+    <svg class="cables" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 700">
+        <path d="M-20,120 C200,40 380,260 620,140 900,30 980,200 1020,120" stroke="#ff3232"/>
+        <path d="M-20,300 C220,420 420,180 640,340 880,470 980,300 1020,360" stroke="#22c0ff"/>
+        <path d="M-20,520 C240,440 420,640 660,520 880,420 980,560 1020,520" stroke="#ffd400"/>
+        <path d="M-20,640 C260,560 460,720 700,600 900,520 980,660 1020,620" stroke="#39d353"/>
+    </svg>
+
+    <!-- Header DÉDIÉ au menu principal de menu.js (sinon il écrase mes boutons) -->
+    <header class="site-nav" aria-label="Navigation du site"></header>
+
+    <!-- ===== Barre de contrôle (div, hors <header> pour survivre à menu.js) ===== -->
+    <div class="topbar">
+        <div class="marque">
+            <span class="logo-bille" aria-hidden="true"></span>
+            <h1>MOT BIZARRE DU JOUR <span class="sous">• flipper à vocabulaire</span></h1>
+        </div>
+        <div class="controles">
+            <button id="btnMusique" class="btn btn-bleu" aria-pressed="false"
+                    aria-label="Activer ou couper la musique">
+                <span class="pic" id="icoMus" aria-hidden="true">🔈</span><span id="txtMus">Musique</span>
+            </button>
+            <button id="btnPiste" class="btn btn-bleu btn-mini" aria-label="Piste suivante" title="Piste suivante">
+                <span class="pic" aria-hidden="true">⏭️</span>
+            </button>
+            <button id="btnTheme" class="btn btn-jaune" aria-pressed="true"
+                    aria-label="Basculer le thème clair ou sombre">
+                <span class="pic" id="icoTheme" aria-hidden="true">🌙</span><span id="txtTheme">Sombre</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Plateau ===== -->
+    <main class="scene">
+        <section class="playfield" aria-label="Plateau de flipper">
+            <div class="ampoules" aria-hidden="true">
+                <i class="ampoule"></i><i class="ampoule"></i><i class="ampoule"></i><i class="ampoule"></i>
+                <i class="ampoule"></i><i class="ampoule"></i><i class="ampoule"></i><i class="ampoule"></i>
+            </div>
+
+            <div class="bandeau">
+                <span class="date-chip" id="dateJour">—</span>
+                <span class="score" id="score" title="Score bidon, juste pour l'ambiance">0000000</span>
+            </div>
+
+            <!-- Afficheur DMD : le mot -->
+            <div class="dmd-cadre">
+                <div class="dmd">
+                    <span class="verre" aria-hidden="true"></span>
+                    <div class="etiquette">★ Mot du jour ★</div>
+                    <div class="mot" id="mot">…</div>
+                    <span class="nature" id="nature">n.</span>
+                </div>
+            </div>
+
+            <!-- Définition + mécanique -->
+            <div class="defs">
+                <div class="carte">
+                    <h2>Définition</h2>
+                    <p class="definition" id="definition">Chargement de la bille…</p>
+                    <p class="exemple" id="exemple"></p>
+                </div>
+
+                <div class="carte mecanique" aria-hidden="true">
+                    <div class="bumper b1"><span>100</span></div>
+                    <div class="bumper b2"><span>250</span></div>
+                    <div class="bumper b3"><span>500</span></div>
+                    <div class="bille"></div>
+                    <div class="flippers">
+                        <div class="flip g"></div>
+                        <div class="flip d"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btnNouveau" class="btn btn-rouge">
+                    <span class="pic" aria-hidden="true">🎯</span> Lancer un autre mot
+                </button>
+                <button id="btnJour" class="btn btn-jaune">
+                    <span class="pic" aria-hidden="true">📅</span> Mot du jour
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Un mot rare par jour, servi dans un flipper ouvert. <b>Bonne partie&nbsp;!</b></p>
+        <p style="margin-top:6px">Astuce&nbsp;: le « Mot du jour » est le même pour tout le monde, il change à minuit.</p>
+    </footer>
+
+    <!-- ===== Menu social (intégré) ===== -->
+    <nav class="social-menu">
+        <ul>
+            <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+            <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+            <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+            <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+    </nav>
+
+    <!-- =========================================================
+         LOGIQUE DU SITE
+         ========================================================= -->
+    <script>
+    (function(){
+    "use strict";
+
+    /* ---- Banque de mots bizarres (réels, avec définitions) ---- */
+    const MOTS = [
+      {m:"Borborygme",n:"n.m.",d:"Gargouillis produit par le déplacement des gaz et des liquides dans l'intestin.",e:"Un borborygme sonore trahit son ventre vide en pleine réunion."},
+      {m:"Pandiculation",n:"n.f.",d:"Action de s'étirer en bâillant, bras tendus, surtout au réveil.",e:"Le chat se livre à une longue pandiculation avant de se rendormir."},
+      {m:"Zinzolin",n:"adj.",d:"D'une teinte violet rougeâtre, tirée à l'origine de la graine de sésame.",e:"Le couchant virait au zinzolin au-dessus des toits."},
+      {m:"Sérendipité",n:"n.f.",d:"Don de faire par hasard une découverte heureuse qu'on ne cherchait pas.",e:"La pénicilline doit beaucoup à la sérendipité."},
+      {m:"Coquecigrue",n:"n.f.",d:"Chose absurde ou imaginaire ; baliverne sans queue ni tête.",e:"Il nous raconte des coquecigrues depuis une heure."},
+      {m:"Hapax",n:"n.m.",d:"Mot ou tournure dont on ne relève qu'une seule occurrence dans un corpus.",e:"Ce terme étrange n'est qu'un hapax du XVIᵉ siècle."},
+      {m:"Esbroufe",n:"n.f.",d:"Étalage de manières prétentieuses destiné à en imposer.",e:"Beaucoup d'esbroufe, mais peu de travail derrière."},
+      {m:"Faribole",n:"n.f.",d:"Propos frivole et sans valeur ; sornette.",e:"Cesse tes fariboles et viens à l'essentiel."},
+      {m:"Ratiociner",n:"v.",d:"Raisonner de façon subtile, interminable et inutilement compliquée.",e:"Au lieu d'agir, il ratiocine sur des détails."},
+      {m:"Saugrenu",n:"adj.",d:"D'une bizarrerie inattendue qui prête à rire ; absurde.",e:"Une idée saugrenue lui traversa l'esprit."},
+      {m:"Tarabiscoté",n:"adj.",d:"Surchargé d'ornements ou de complications inutiles.",e:"Un raisonnement tarabiscoté que personne ne suit."},
+      {m:"Abracadabrantesque",n:"adj.",d:"Tellement extravagant qu'il en devient invraisemblable.",e:"Une histoire abracadabrantesque, à dormir debout."},
+      {m:"Logorrhée",n:"n.f.",d:"Flot de paroles abondant, intarissable et souvent creux.",e:"Sa logorrhée a noyé le débat."},
+      {m:"Quidam",n:"m.",d:"Personne quelconque dont on ignore ou tait le nom.",e:"Un quidam s'est levé pour poser une question."},
+      {m:"Rocambolesque",n:"adj.",d:"Rempli de péripéties extraordinaires et invraisemblables.",e:"Une évasion rocambolesque digne d'un roman."},
+      {m:"Vétille",n:"n.f.",d:"Chose insignifiante ; bagatelle sans importance.",e:"Se fâcher pour une telle vétille !"},
+      {m:"Chafouin",n:"adj.",d:"Qui a l'air rusé, sournois et un peu fuyant.",e:"Il arborait une mine chafouine."},
+      {m:"Nyctalope",n:"adj.",d:"Qui voit dans l'obscurité ; doué de vision nocturne.",e:"Le hibou est un chasseur nyctalope."},
+      {m:"Palimpseste",n:"n.m.",d:"Parchemin gratté pour être réécrit, dont on devine l'ancien texte.",e:"Sous l'encre récente affleurait le palimpseste."},
+      {m:"Tohu-bohu",n:"n.m.",d:"Confusion bruyante, désordre général.",e:"Le marché était un joyeux tohu-bohu."},
+      {m:"Amphigouri",n:"n.m.",d:"Écrit ou discours burlesque, volontairement obscur et embrouillé.",e:"Sa préface n'est qu'un amphigouri prétentieux."},
+      {m:"Calembredaine",n:"n.f.",d:"Propos extravagant et sans fondement ; sornette.",e:"Arrête de débiter des calembredaines."},
+      {m:"Galimatias",n:"n.m.",d:"Discours confus, embrouillé et incompréhensible.",e:"Ce contrat est un galimatias juridique."},
+      {m:"Hurluberlu",n:"m.",d:"Personne extravagante, étourdie, qui agit sans réfléchir.",e:"Quel hurluberlu, il a oublié ses clés sur la porte !"},
+      {m:"Imbroglio",n:"n.m.",d:"Situation extrêmement confuse et embrouillée.",e:"Un imbroglio administratif sans fin."},
+      {m:"Jactance",n:"n.f.",d:"Attitude de qui se vante avec emphase ; vantardise bavarde.",e:"Sa jactance finit par lasser tout le monde."},
+      {m:"Olibrius",n:"m.",d:"Individu bizarre qui se fait remarquer par un comportement extravagant.",e:"Un olibrius haranguait la foule sur la place."},
+      {m:"Quolibet",n:"n.m.",d:"Plaisanterie ou raillerie lancée à quelqu'un.",e:"Il essuya les quolibets sans broncher."},
+      {m:"Rébarbatif",n:"adj.",d:"Rebutant, peu engageant, d'un abord désagréable.",e:"Un manuel rébarbatif mais utile."},
+      {m:"Schmilblick",n:"m.",d:"Objet ou affaire indéterminée ; « faire avancer le schmilblick ».",e:"Tout ça ne fait pas avancer le schmilblick."},
+      {m:"Tintamarre",n:"n.m.",d:"Grand bruit discordant et assourdissant.",e:"Un tintamarre de casseroles montait de la cuisine."},
+      {m:"Maritorne",n:"n.f.",d:"Femme laide, malpropre et revêche (vieilli, péjoratif).",e:"Le terme « maritorne » vient d'un personnage de Cervantès."},
+      {m:"Échauguette",n:"n.f.",d:"Petite guérite de guet en encorbellement au sommet d'une tour.",e:"La sentinelle veillait dans l'échauguette."},
+      {m:"Drôlatique",n:"adj.",d:"Qui provoque le rire par son caractère cocasse.",e:"Une scène drôlatique digne d'un vaudeville."},
+      {m:"Phylactère",n:"n.m.",d:"Bulle d'une bande dessinée ; banderole portant une inscription.",e:"Le héros parle dans un grand phylactère."},
+      {m:"Quintessence",n:"n.f.",d:"Ce qu'il y a de plus pur et de plus essentiel dans une chose.",e:"Ce poème est la quintessence du romantisme."},
+      {m:"Patatras",n:"interj.",d:"Onomatopée évoquant le bruit d'une chute soudaine.",e:"Et patatras ! la pile d'assiettes au sol."},
+      {m:"Saperlipopette",n:"interj.",d:"Juron léger et désuet marquant la surprise ou le dépit.",e:"Saperlipopette, j'ai encore raté le train !"},
+      {m:"Brouhaha",n:"n.m.",d:"Bruit confus qui s'élève d'une foule.",e:"Un brouhaha enthousiaste emplit la salle."},
+      {m:"Fatras",n:"n.m.",d:"Amas confus et hétéroclite de choses.",e:"Un fatras de papiers couvrait son bureau."},
+      {m:"Kakistocratie",n:"n.f.",d:"Gouvernement exercé par les pires ou les moins compétents.",e:"Il dénonçait, amer, une véritable kakistocratie."},
+      {m:"Esbaudir (s')",n:"v.",d:"S'amuser, se réjouir, s'émerveiller (vieilli).",e:"La cour s'esbaudissait aux tours du bouffon."},
+      {m:"Lambin",n:"adj./n.",d:"Qui agit avec une lenteur agaçante ; traînard.",e:"Dépêche-toi, petit lambin !"},
+      {m:"Procrastination",n:"n.f.",d:"Tendance à remettre systématiquement au lendemain.",e:"La procrastination est l'ennemie des délais."},
+      {m:"Gargouillis",n:"n.m.",d:"Bruit d'un liquide qui coule en faisant des remous.",e:"Le gargouillis de la tuyauterie réveille la maison."},
+      {m:"Loufoque",n:"adj.",d:"D'une extravagance amusante ; un peu fou.",e:"Un projet loufoque mais attachant."},
+      {m:"Funambulesque",n:"adj.",d:"Digne d'un funambule ; d'une bizarrerie acrobatique.",e:"Une argumentation funambulesque, en équilibre instable."},
+      {m:"Billevesée",n:"n.f.",d:"Idée creuse, propos vide de sens.",e:"Ne perds pas ton temps à ces billevesées."},
+      {m:"Aria",n:"n.m.",d:"Ennui, tracas, embarras (sens vieilli et familier).",e:"Quel aria pour obtenir ce simple papier !"},
+      {m:"Fanfreluche",n:"n.f.",d:"Petit ornement léger et frivole d'une toilette.",e:"Une robe couverte de fanfreluches."}
+    ];
+
+    const $ = (id)=>document.getElementById(id);
+
+    /* ---- Affichage d'un mot ---- */
+    function montrer(item){
+        const mot = $("mot");
+        $("mot").textContent = item.m;
+        $("nature").textContent = item.n;
+        $("definition").textContent = item.d;
+        $("exemple").textContent = item.e ? "« " + item.e + " »" : "";
+        mot.classList.remove("flash"); void mot.offsetWidth; mot.classList.add("flash");
+        rouleScore();
+    }
+
+    /* index du jour : identique pour tous, change à minuit (heure locale) */
+    function indexDuJour(){
+        const n = new Date();
+        const debut = new Date(n.getFullYear(),0,0);
+        const jour = Math.floor((n - debut)/86400000);
+        return jour % MOTS.length;
+    }
+    function montrerJour(){
+        montrer(MOTS[indexDuJour()]);
+        const d = new Date();
+        $("dateJour").textContent = d.toLocaleDateString("fr-FR",
+            {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    }
+    let dernier = -1;
+    function montrerAleatoire(){
+        let i; do{ i = Math.floor(Math.random()*MOTS.length); }while(i===dernier && MOTS.length>1);
+        dernier = i;
+        montrer(MOTS[i]);
+        $("dateJour").textContent = "Tirage libre 🎲";
+    }
+
+    /* ---- Score « machine » (déco) ---- */
+    let score = 0;
+    function rouleScore(){
+        score += 50 + Math.floor(Math.random()*9)*50;
+        $("score").textContent = String(score).padStart(7,"0");
+    }
+
+    /* ---- THÈME clair / sombre ---- */
+    const html = document.documentElement;
+    function applique(theme){
+        html.setAttribute("data-theme",theme);
+        const clair = theme==="light";
+        $("icoTheme").textContent = clair ? "☀️" : "🌙";
+        $("txtTheme").textContent = clair ? "Clair" : "Sombre";
+        $("btnTheme").setAttribute("aria-pressed", String(!clair));
+        try{ localStorage.setItem("mbj-theme",theme); }catch(e){}
+    }
+    (function initTheme(){
+        let t="dark";
+        try{ t = localStorage.getItem("mbj-theme") || "dark"; }catch(e){}
+        applique(t);
+    })();
+    /* ---- MUSIQUE (playlist locale) ---- */
+    const PISTES = [
+        "musique/Musique (1).mp3","musique/Musique (2).mp3","musique/Musique (3).mp3",
+        "musique/Musique (4).mp3","musique/Musique (5).mp3","musique/Musique (6).mp3",
+        "musique/Musique (7).mp3"
+    ];
+    const audio = new Audio();
+    audio.preload = "none";
+    audio.volume = 0.55;
+    let piste = 0, joue = false;
+    function charge(i){ audio.src = encodeURI(PISTES[i]); }
+    function majBtnMus(){
+        $("icoMus").textContent = joue ? "🔊" : "🔈";
+        $("txtMus").textContent = joue ? "Pause" : "Musique";
+        $("btnMusique").setAttribute("aria-pressed", String(joue));
+    }
+    charge(piste);
+    audio.addEventListener("ended",()=>{ piste=(piste+1)%PISTES.length; charge(piste); audio.play().catch(()=>{}); });
+
+    async function toggleMus(){
+        if(joue){ audio.pause(); joue=false; }
+        else{
+            try{ await audio.play(); joue=true; }
+            catch(e){ joue=false; }
+        }
+        majBtnMus();
+    }
+    async function pisteSuivante(){
+        piste=(piste+1)%PISTES.length; charge(piste);
+        if(joue){ try{ await audio.play(); }catch(e){} }
+        majBtnMus();
+    }
+
+    /* ---- DÉLÉGATION sur document ----
+       menu.js reconstruit <header> via innerHTML : les écouteurs posés sur les
+       nœuds d'origine seraient perdus. La délégation vit sur document, qui ne
+       change pas — les boutons restent actifs même après reconstruction. */
+    document.addEventListener("click",function(e){
+        const t = e.target.closest("#btnTheme,#btnNouveau,#btnJour,#btnMusique,#btnPiste");
+        if(!t) return;
+        switch(t.id){
+            case "btnTheme":   applique(html.getAttribute("data-theme")==="light"?"dark":"light"); break;
+            case "btnNouveau": montrerAleatoire(); break;
+            case "btnJour":    montrerJour(); break;
+            case "btnMusique": toggleMus(); break;
+            case "btnPiste":   pisteSuivante(); break;
+        }
+    });
+
+    /* ---- Démarrage ---- */
+    montrerJour();
+    majBtnMus();
+    })();
+    </script>
+</body>
+</html>
